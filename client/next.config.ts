@@ -4,7 +4,7 @@ import path from "path";
 const SERVER_URL =
   process.env.NEXT_PUBLIC_SERVER_URL ||
   process.env.SERVER_URL ||
-  "http://localhost:5000";
+  "https://dropzy-ecid.onrender.com";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
