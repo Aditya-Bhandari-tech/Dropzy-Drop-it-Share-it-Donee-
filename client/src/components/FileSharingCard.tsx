@@ -895,21 +895,6 @@ export default function FileSharingCard({
               </button>
             </div>
           )}
-
-          {/* Demo transfer suggestion */}
-          <div className="pt-2 flex items-center justify-between text-xs text-slate-500">
-            <span>Want to test receiving?</span>
-            <button
-              type="button"
-              onClick={() => {
-                setDigits(["1", "2", "3", "4", "5", "6"]);
-                fetchTransferByCode("123456");
-              }}
-              className="text-blue-600 font-bold hover:underline cursor-pointer"
-            >
-              Use Demo Key (123456)
-            </button>
-          </div>
         </div>
       )}
     </div>

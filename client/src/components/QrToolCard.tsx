@@ -234,13 +234,6 @@ export default function QrToolCard({ onOpenTransfer }: QrToolCardProps) {
             >
               Dropzy App
             </button>
-            <button
-              type="button"
-              onClick={() => setInputText("https://dropzy.app/share/123456")}
-              className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer"
-            >
-              Demo Key 123456
-            </button>
           </div>
 
           {/* Rendered QR Code */}

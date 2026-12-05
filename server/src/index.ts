@@ -80,9 +80,6 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
 
 // Start server
 app.listen(config.port, () => {
-  TransferService.ensureDemoTransfer().catch((err) => {
-    console.warn("[Demo Seed Error]:", err);
-  });
   console.log(`\n======================================================`);
   console.log(`🚀 DROPZY BACKEND SERVER RUNNING ON PORT ${config.port}`);
   console.log(`📡 URL: http://localhost:${config.port}`);

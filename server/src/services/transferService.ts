@@ -183,49 +183,6 @@ export class TransferService {
   }
 
   /**
-   * Seed demo transfer 123456 with real AES-256-GCM encrypted payload if not present
-   */
-  static async ensureDemoTransfer(): Promise<void> {
-    const demoCode = "123456";
-    const existing = await this.getTransfer(demoCode);
-    if (existing) return;
-
-    const sampleContent = Buffer.from(
-      "Welcome to Dropzy encrypted temporary storage!\nThis file is encrypted with AES-256-GCM.\nDrop it, Share it, Done!\n",
-      "utf-8"
-    );
-    const { ciphertext, ivHex, authTagHex } = encryptBuffer(sampleContent, demoCode);
-    const storageKey = `${demoCode}/Dropzy_Demo_File.txt.enc`;
-    await this.provider.save(storageKey, ciphertext);
-
-    const now = Date.now();
-    await TransferRepository.saveTransfer({
-      code: demoCode,
-      files: [
-        {
-          name: "Dropzy_Demo_File.txt",
-          originalSize: sampleContent.length,
-          encryptedSize: ciphertext.length,
-          type: "text/plain",
-          storageKey,
-          ivHex,
-          authTagHex,
-          downloaded: false,
-        },
-      ],
-      totalSize: sampleContent.length,
-      message: "Welcome to Dropzy encrypted temporary storage!",
-      createdAt: now,
-      expiresAt: now + 60 * 60 * 1000,
-      downloadCount: 0,
-      maxDownloads: 100,
-      deleteOnReceive: false,
-      isEncrypted: true,
-      storageProvider: this.provider.name as StoredTransfer["storageProvider"],
-    });
-  }
-
-  /**
    * Completely purge transfer from Supabase DB and Storage Bucket
    */
   static async deleteTransfer(code: string): Promise<void> {

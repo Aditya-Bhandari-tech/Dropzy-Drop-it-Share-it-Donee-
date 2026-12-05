@@ -9,14 +9,6 @@ export interface ShortenedUrl {
 
 const memoryUrls = new Map<string, ShortenedUrl>();
 
-// Demo short url
-memoryUrls.set("drop", {
-  slug: "drop",
-  originalUrl: "https://dropzy.app",
-  createdAt: Date.now(),
-  clicks: 14,
-});
-
 export class UrlRepository {
   static async saveUrl(slug: string, originalUrl: string): Promise<void> {
     const item: ShortenedUrl = {
