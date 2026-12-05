@@ -214,7 +214,7 @@ export default function ColorConverterCard() {
 
   const formats = [
     { label: "HEX", value: hexVal, key: "hex" },
-    { label: "HEX (with Alpha)", value: hex8Val, key: "hex8" },
+    { label: "HEXA", value: hex8Val, key: "hex8" },
     { label: "RGB", value: rgbVal, key: "rgb" },
     { label: "RGBA", value: rgbaVal, key: "rgba" },
     { label: "HSL", value: hslVal, key: "hsl" },
@@ -382,8 +382,8 @@ export default function ColorConverterCard() {
             key={fmt.key}
             className="flex items-center justify-between bg-slate-50/80 hover:bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 transition-colors text-xs"
           >
-            <div className="flex items-center gap-2 truncate pr-2">
-              <span className="font-bold text-[11px] text-slate-500 w-12 sm:w-14 shrink-0 font-mono">
+            <div className="flex items-center gap-3 min-w-0 pr-2">
+              <span className="font-bold text-[11px] text-slate-500 min-w-[52px] sm:min-w-[60px] shrink-0 whitespace-nowrap font-mono">
                 {fmt.label}
               </span>
               <span className="font-mono font-medium text-slate-800 truncate">
