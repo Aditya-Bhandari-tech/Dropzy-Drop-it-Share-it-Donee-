@@ -37,7 +37,7 @@ export default function Footer() {
             title="Visit Developer Portfolio (Update placeholder link in Footer.tsx)"
             className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-800 transition-colors underline decoration-blue-400/40 underline-offset-2 hover:decoration-blue-600"
           >
-            <span>Developer Portfolio</span>
+            <span>Developed by</span>
             <ExternalLink className="w-3 h-3 text-blue-500" />
           </a>
         </div>
