@@ -53,7 +53,7 @@ const isSupabaseConfigured = Boolean(
 
 export const config: ServerConfig = {
   port: parseInt(process.env.PORT || "5000", 10),
-  clientUrl: process.env.CLIENT_URL || "http://localhost:3000",
+  clientUrl: process.env.CLIENT_URL || "https://dropzy-six.vercel.app/",
   supabaseUrl: supabaseUrl || undefined,
   supabaseServiceRoleKey: supabaseServiceRoleKey || undefined,
   supabaseStorageBucket,

@@ -11,7 +11,7 @@ export default function Footer() {
    * Example: "https://yourname.dev" or "https://portfolio.yourdomain.com"
    * =========================================================================
    */
-  const DEVELOPER_PORTFOLIO_URL = "https://yourportfolio.com"; // <-- PLACEHOLDER: Update manually with your portfolio link
+  const DEVELOPER_PORTFOLIO_URL = "https://portfolio-gxbc.vercel.app//"; // <-- PLACEHOLDER: Update manually with your portfolio link
 
   return (
     <footer className="w-full border-t border-slate-200/60 bg-white/40 backdrop-blur-md py-6 mt-12">

@@ -62,9 +62,21 @@ export default function UrlShortenerCard() {
 
       const data = await res.json();
       if (data.success) {
+        let resolvedShortUrl = data.shortUrl as string;
+        if (typeof window !== "undefined" && resolvedShortUrl) {
+          try {
+            const parsed = new URL(resolvedShortUrl);
+            if (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") {
+              resolvedShortUrl = `${window.location.origin}${parsed.pathname}${parsed.search}${parsed.hash}`;
+            }
+          } catch {
+            resolvedShortUrl = `${window.location.origin}/${data.slug}`;
+          }
+        }
+
         const newItem: ShortenedItem = {
           slug: data.slug,
-          shortUrl: data.shortUrl,
+          shortUrl: resolvedShortUrl,
           originalUrl: data.originalUrl,
           createdAt: Date.now(),
         };

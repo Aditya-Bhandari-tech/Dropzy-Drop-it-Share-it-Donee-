@@ -42,9 +42,9 @@ export default function Home() {
           <div className="absolute bottom-10 left-1/3 w-[500px] h-[500px] bg-sky-200/30 rounded-full blur-[140px]" />
         </div>
 
-        <div className="relative z-10 flex flex-col items-center w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-7">
+        <div className="relative z-10 flex flex-col items-center w-full px-2 sm:px-3 md:px-4 py-2 sm:py-4">
           {/* Main Canvas Card */}
-          <div className="w-full max-w-6xl bg-gradient-to-br from-white/95 via-white/85 to-[#e9f1fc]/90 backdrop-blur-2xl rounded-[32px] sm:rounded-[40px] border border-white/90 shadow-[0_25px_60px_-15px_rgba(37,99,235,0.12)] p-4 sm:p-7 lg:p-10 transition-all">
+          <div className="w-full max-w-7xl bg-gradient-to-br from-white/95 via-white/85 to-[#e9f1fc]/90 backdrop-blur-2xl rounded-[24px] sm:rounded-[32px] border border-white/90 shadow-[0_25px_60px_-15px_rgba(37,99,235,0.12)] p-3 sm:p-5 lg:p-6 transition-all">
             {/* Top Navigation with Mobile Hamburger Menu & Guide Link */}
             <Navbar
               activeTab={activeTab}
@@ -53,16 +53,12 @@ export default function Home() {
             />
 
             {/*
-              Core 2-Column Section:
-              - Mobile view: WORKING TOOL SECTION IS FIRST (order-1), INFO CARD IS SECOND AFTER SCROLLING (order-2).
-              - Desktop view: INFO CARD IS ON LEFT (lg:order-1 lg:col-span-7), WORKING TOOL IS ON RIGHT (lg:order-2 lg:col-span-5).
+              Centered Working Tool Section first (all devices),
+              with Info Card below on scroll.
             */}
-            <main className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mt-4 lg:mt-7">
-              {/*
-                1. Working Section (Right Column on Desktop, TOP FIRST on Mobile):
-                order-1 lg:order-2 lg:col-span-5
-              */}
-              <div className="order-1 lg:order-2 lg:col-span-5 w-full flex justify-center">
+            <main className="flex flex-col items-center gap-10 mt-4 sm:mt-6">
+              {/* 1. Working Tool Section (Centered on all devices) */}
+              <div className="w-full flex justify-center">
                 {activeTab === "filesharing" && (
                   <FileSharingCard
                     initialCode={scannedCode}
@@ -90,11 +86,8 @@ export default function Home() {
                 {activeTab === "number" && <NumberConverterCard />}
               </div>
 
-              {/*
-                2. Dynamic Info Card (Left Column on Desktop, SECOND AFTER SCROLLING on Mobile):
-                order-2 lg:order-1 lg:col-span-7
-              */}
-              <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col justify-center">
+              {/* 2. Info Card (Below on scroll for all devices, matching feature card shape) */}
+              <div className="w-full max-w-3xl mx-auto bg-white/80 backdrop-blur-xl rounded-[28px] p-5 sm:p-7 shadow-xl shadow-blue-500/5 border border-white/80 flex flex-col justify-center">
                 <HeroSection
                   activeTab={activeTab}
                   onTabChange={setActiveTab}

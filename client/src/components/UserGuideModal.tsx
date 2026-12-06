@@ -177,7 +177,7 @@ export default function UserGuideModal({ isOpen, onClose }: UserGuideModalProps)
         {/* Section 3: Simple FAQ */}
         <div className="mt-6 pt-4 border-t border-slate-100 space-y-2.5">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-            Quick Client Questions
+            Frequently Asked Questions (FAQ)
           </h3>
 
           <div className="space-y-2 text-xs">

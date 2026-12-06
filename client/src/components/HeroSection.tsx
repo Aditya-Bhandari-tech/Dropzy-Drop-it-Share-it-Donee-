@@ -313,33 +313,6 @@ export default function HeroSection({ activeTab, onTabChange, onOpenGuide }: Her
         ))}
       </div>
 
-      {/* Switch Tool Chips */}
-      <div className="mt-6">
-        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
-          Switch Tool
-        </span>
-        <div className="flex flex-wrap items-center gap-2">
-          {ALL_FEATURES.map((feat) => {
-            const isActive = activeTab === feat.id;
-            return (
-              <button
-                key={feat.id}
-                type="button"
-                onClick={() => onTabChange(feat.id)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
-                  isActive
-                    ? "bg-slate-950 text-white shadow-md shadow-slate-950/20"
-                    : "bg-white/80 hover:bg-white text-slate-700 border border-slate-200/80 shadow-2xs"
-                }`}
-              >
-                <span>{feat.icon}</span>
-                <span>{feat.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
       {/* User Guide Card Banner */}
       {onOpenGuide && (
         <div className="mt-6 p-3.5 rounded-2xl bg-gradient-to-r from-blue-50/90 to-emerald-50/90 border border-blue-200/60 flex items-center justify-between gap-3 shadow-2xs">
@@ -367,24 +340,6 @@ export default function HeroSection({ activeTab, onTabChange, onOpenGuide }: Her
           </button>
         </div>
       )}
-
-      {/* Trust Badges */}
-      <div className="mt-6 pt-3 border-t border-slate-200/60 flex flex-wrap items-center gap-3 text-xs font-medium text-slate-500">
-        <div className="flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-          <span>Locked & Private</span>
-        </div>
-        <span>•</span>
-        <div className="flex items-center gap-1.5">
-          <Flame className="w-3.5 h-3.5 text-amber-500" />
-          <span>Erased After Download</span>
-        </div>
-        <span>•</span>
-        <div className="flex items-center gap-1.5">
-          <Zap className="w-3.5 h-3.5 text-blue-500" />
-          <span>100% Free & No Sign-up</span>
-        </div>
-      </div>
     </div>
   );
 }

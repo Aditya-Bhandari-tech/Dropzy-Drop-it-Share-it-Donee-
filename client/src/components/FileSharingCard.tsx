@@ -155,7 +155,9 @@ export default function FileSharingCard({
           // Ignore
         }
       } else {
-        setReceiveError(data.error || "Code not found, expired, or wiped from encrypted storage.");
+        setReceiveError(
+          "We couldn't find that code. It may have expired or already been downloaded."
+        );
       }
     } catch {
       setReceiveError("Network connection error. Please try again.");
@@ -181,8 +183,9 @@ export default function FileSharingCard({
       setReceiveSecondsLeft((prev) => {
         if (prev <= 1) {
           clearInterval(timer);
-          setReceiveError("This transfer code has reached TTL expiration and was scrubbed.");
           setReceivedTransfer(null);
+          setDigits(["", "", "", "", "", ""]);
+          setReceiveError("This file transfer has expired.");
           return 0;
         }
         return prev - 1;
@@ -191,6 +194,29 @@ export default function FileSharingCard({
 
     return () => clearInterval(timer);
   }, [receivedTransfer, receiveSecondsLeft]);
+
+  // SEND: Poll transfer status so sender resets automatically when received or expired
+  useEffect(() => {
+    if (!createdTransfer) return;
+
+    const interval = setInterval(async () => {
+      try {
+        const res = await fetch(`/api/transfer?code=${createdTransfer.code}`);
+        if (!res.ok) {
+          handleResetSend();
+          return;
+        }
+        const data = await res.json();
+        if (!data.success || !data.transfer) {
+          handleResetSend();
+        }
+      } catch {
+        // Ignore transient network errors during polling
+      }
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [createdTransfer]);
 
   // SEND: Handlers
   const handleFilesAdded = (files: FileList | null) => {
@@ -371,7 +397,8 @@ export default function FileSharingCard({
       if (receivedTransfer.deleteOnReceive) {
         setTimeout(() => {
           setReceivedTransfer(null);
-          setReceiveError("Files were successfully decrypted and downloaded. Storage wiped per security policy.");
+          setDigits(["", "", "", "", "", ""]);
+          setReceiveError(null);
         }, 1200);
       }
     }, 1200);
